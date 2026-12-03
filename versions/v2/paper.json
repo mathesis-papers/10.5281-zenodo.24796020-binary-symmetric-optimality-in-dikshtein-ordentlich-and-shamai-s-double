@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 70001,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "27eda16e9373d6a6efb50f7006a31fe54cf15f6baa891e17f2f35a4f7beca323",
+      "sha256": "27eda16e9373d6a6efb50f7006a31fe54cf15f6baa891e17f2f35a4f7beca323"
+    },
+    "source": {
+      "bytes": 7309,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "fa8ece8bc53c86062ed7b0f80a5c2676b0038f044db2ead1c688e8dac4be99dd",
+      "sha256": "fa8ece8bc53c86062ed7b0f80a5c2676b0038f044db2ead1c688e8dac4be99dd"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We prove Conjecture 3 in Section 3.1 (p. 11) of Dikshtein, Ordentlich and Shamai, extending their symmetric-channel comparison in Remark 6 beyond symmetric experiments: for each fixed pair of budgets, binary symmetric test channels attain the double-sided information bottleneck in an explicit interval ending at independence, uniformly over finite outputs. A quantitative Jensen inequality for squared posterior biases bounds the higher-order terms by the loss in the quadratic term. We also identify the optimizing posterior laws at positive correlation on that interval and give a direct proof of the comparison in Remark 6 at every crossover.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "0b8e5c633c617d660d0e7b09e12780539b717ab0",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/0b8e5c633c617d660d0e7b09e12780539b717ab0/D5/S3/Entropy/DoubleSidedBottleneckBSC.lean#L928"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 70001,
+      "sha256": "27eda16e9373d6a6efb50f7006a31fe54cf15f6baa891e17f2f35a4f7beca323",
+      "url": "/api/v1/collected-papers/op-dos2022c3/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-03T19:59:15.161459925Z",
+    "record": "op-dos2022c3",
+    "repository_name": "10.5281-zenodo.24796020-binary-symmetric-optimality-in-dikshtein-ordentlich-and-shamai-s-double",
+    "source": {
+      "bytes": 7309,
+      "sha256": "fa8ece8bc53c86062ed7b0f80a5c2676b0038f044db2ead1c688e8dac4be99dd",
+      "url": "/api/v1/collected-papers/op-dos2022c3/files/source?version=2"
+    },
+    "title": "Binary symmetric optimality in Dikshtein, Ordentlich and Shamai's double-sided bottleneck",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-03T19:59:15.161459925Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "op-dos2022c3"
+  }
+}

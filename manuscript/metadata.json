@@ -1,0 +1,23 @@
+{
+  "id": "op-dos2022c3",
+  "revision": 2,
+  "problem_ids": [
+    "op-dos2022c3"
+  ],
+  "topic": "Exact binary symmetric optimality in the double-sided information bottleneck near independence",
+  "title": "Binary symmetric optimality in Dikshtein, Ordentlich and Shamai's double-sided bottleneck",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "We prove Conjecture 3 in Section 3.1 (p. 11) of Dikshtein, Ordentlich and Shamai, extending their symmetric-channel comparison in Remark 6 beyond symmetric experiments: for each fixed pair of budgets, binary symmetric test channels attain the double-sided information bottleneck in an explicit interval ending at independence, uniformly over finite outputs. A quantitative Jensen inequality for squared posterior biases bounds the higher-order terms by the loss in the quadratic term. We also identify the optimizing posterior laws at positive correlation on that interval and give a direct proof of the comparison in Remark 6 at every crossover.",
+  "summary": "Binary symmetric channels attain the exact bottleneck on a closed interval; at positive correlations in that interval every maximizer has the symmetric two-point posterior laws. At boundary budgets the formula holds on the entire reduced crossover domain. If either posterior law is symmetric, the same formula gives the optimum in that class at every crossover.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/0b8e5c633c617d660d0e7b09e12780539b717ab0/D5/S3/Entropy/DoubleSidedBottleneckBSC.lean#L928"
+}

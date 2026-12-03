@@ -1,0 +1,248 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\hypersetup{pdftitle={Binary symmetric optimality in Dikshtein, Ordentlich and Shamai's double-sided bottleneck},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Double-sided information bottleneck; CC BY 4.0}}
+\title{Binary symmetric optimality in Dikshtein, Ordentlich and Shamai's double-sided bottleneck}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Conjecture~3 in Section~3.1 (p.~11) of Dikshtein, Ordentlich and
+Shamai~\cite{dos}, extending their symmetric-channel comparison in Remark~6
+beyond symmetric experiments: for each fixed pair of budgets, binary
+symmetric test channels attain the double-sided information bottleneck in an
+explicit interval ending at independence, uniformly over finite outputs.
+A quantitative Jensen inequality for squared posterior biases bounds the
+higher-order terms by the loss in the quadratic term. We also identify the
+optimizing posterior laws at positive correlation on that interval and
+give a direct proof of the comparison in Remark~6 at every crossover.
+\end{abstract}
+
+\section{Setup and result}
+Dikshtein, Ordentlich and Shamai~\cite[Theorem~1]{dos} found the leading
+quadratic term near independence and gave the symmetric channel value as a
+lower bound~\cite[Proposition~5]{dos}. Here we show it
+equals the supremum on an interval, as predicted by their Conjecture~3.
+At the other extreme, $p=0$, Pichler~\cite[Theorems~4.4--4.5]{pichler}
+settles Conjecture~1 using the cardinality reduction in
+\cite[Proposition~3]{dos}, and Conjecture~2 for binary outputs. The
+near-independence result does not rely on a cardinality reduction and does
+not settle Conjecture~2 for arbitrary finite outputs at $p=0$.
+
+Let $X,Y$ be uniform bits with $\Pr(X\ne Y)=p\in[0,1/2]$. The finite-output
+experiments $U,V$ have conditional law $P_{UV\mid XY}=P_{U\mid X}P_{V\mid Y}$.
+Write $R(C_u,C_v,p)$ for the supremum of $I(U;V)$ subject to
+$I(X;U)\le C_u$ and $I(Y;V)\le C_v$, in bits. Let $h_2$ be binary entropy
+in bits, with inverse taken on $[0,1/2]$, and put
+\[
+ \delta=1-2p,\qquad a=1-2h_2^{-1}(1-C_u),\qquad b=1-2h_2^{-1}(1-C_v).
+\]
+For $|t|\le1$ and $q\in[0,1]$ let
+\[
+ F(t)=\tfrac12[(1+t)\log(1+t)+(1-t)\log(1-t)],\qquad \phi(q)=F(\sqrt q),
+\]
+where $\log$ is natural and $0\log 0=0$.
+
+\begin{theorem}\label{thm:main}
+For $C_u,C_v\in(0,1)$ set $M=\max\{\phi'(a^2),\phi'(b^2)\}$ and
+\[
+ \delta_* = \frac{2}{1+4M+\sqrt{(1+4M)^2+8M}}.
+\]
+If $0\le \delta\le\delta_*$, then
+\begin{equation}\label{eq:value}
+ R(C_u,C_v,p)=F(\delta ab)/\log 2=1-h_2((1-\delta ab)/2).
+\end{equation}
+If either budget equals $0$ or $1$, \eqref{eq:value} holds for all
+$p\in[0,1/2]$. The value is attained by binary symmetric test channels with
+crossover probabilities $(1-a)/2$ and $(1-b)/2$. For interior budgets and
+$0<\delta\le\delta_*$, every maximizing pair has the posterior bias laws
+$S=\pm a$ and $T=\pm b$, each with equiprobable signs, where
+$S=\mathbb E[(-1)^X\mid U]$ and $T=\mathbb E[(-1)^Y\mid V]$.
+\end{theorem}
+
+\section{Posterior moments}
+For output symbols of positive marginal probability let
+$S(u)=\mathbb E[(-1)^X\mid U=u]$ and $T(v)=\mathbb E[(-1)^Y\mid V=v]$.
+In the expectations below sample $u,v$ from the product of their marginals;
+thus $S,T$ are independent and centered, with absolute values at most $1$.
+The source mass at $(x,y)$ is $(1+\delta(-1)^{x+y})/4$, so summing over $x,y$
+gives the output density $1+\delta S(u)T(v)$ relative to the product law.
+The posterior probability of a zero bit given $u$ is $(1+S(u))/2$.
+The constraints and objective in nats therefore read
+\begin{align}
+ \mathbb E\phi(S^2)&\le \phi(a^2),&\mathbb E\phi(T^2)&\le \phi(b^2),\label{eq:rates}\\
+ (\log 2)I(U;V)&=\mathbb E[(1+\delta ST)\log(1+\delta ST)].\label{eq:obj}
+\end{align}
+The proposed channels make $S=\pm a$ and $T=\pm b$ equiprobably,
+saturate both constraints and give \eqref{eq:value}.
+
+For interior budgets write $x=a^2$, $y=b^2$, $A=\mathbb ES^2$,
+$B=\mathbb ET^2$, $D=x-A$, and $E=y-B$. Integrating
+$F'(t)=\operatorname{arctanh}t$ gives
+$\phi(q)=\sum_{k\ge1}q^k/[(2k)(2k-1)]$, including $q=1$ by continuity
+and summability of the coefficients. The linear term makes $\phi$ strictly
+increasing, and the nonnegative coefficients of $\phi(q)-q^2/12$ make it
+convex. The tangent inequality at $x$, averaged and combined with
+\eqref{eq:rates}, gives the first of the following inequalities; the other
+follows at $y$:
+\begin{equation}\label{eq:deficit}
+ \mathbb E(S^2-x)^2\le12\phi'(x)D\le12MD,\qquad
+ \mathbb E(T^2-y)^2\le12\phi'(y)E\le12ME.
+\end{equation}
+In particular $D,E\ge0$. Put $W=yD+xE$. Then $AB-xy=-W+DE\le-W/2$,
+since $DE\le yD$ and $DE\le xE$.
+
+For $k\ge2$, the second derivative of $q^k$ on $[0,1]$ is bounded by
+$k(k-1)$. Taylor's inequality and \eqref{eq:deficit} give
+$\mathbb ES^{2k}-x^k\le6k(k-1)MD$ and the corresponding bound for $T$.
+Using $\mathbb ET^{2k}\le y$ and $x^k\le x$, split the product difference as
+$(\mathbb ES^{2k}-x^k)\mathbb ET^{2k}+x^k(\mathbb ET^{2k}-y^k)$ to obtain
+\begin{equation}\label{eq:even}
+ \mathbb ES^{2k}\,\mathbb ET^{2k}-(xy)^k\le6k(k-1)MW.
+\end{equation}
+For $k\ge1$, use $\mathbb ES=0$ to subtract $Sx^k$ inside the expectation
+of $S^{2k+1}$. The $k$-Lipschitz bound for $q^k$ on $[0,1]$ and
+Cauchy--Schwarz give
+$|\mathbb ES^{2k+1}|\le k\sqrt{A\,\mathbb E(S^2-x)^2}$.
+Applying the same inequality to $T$ and using $A\le x$, $B\le y$ yields
+\begin{equation}\label{eq:odd}
+ |\mathbb ES^{2k+1}\,\mathbb ET^{2k+1}|\le12k^2M\sqrt{xyDE}\le6k^2MW.
+\end{equation}
+
+\section{Proof of Theorem~\ref{thm:main}}
+For $|z|<1$ the logarithm series gives
+$(1+z)\log(1+z)=z+\sum_{n\ge2}(-1)^nz^n/[n(n-1)]$.
+The interior threshold has $\delta<1$, so the expansion in \eqref{eq:obj}
+is absolutely convergent and the centered linear term vanishes.
+The coefficient of $\delta^2$ in the difference from $F(\delta ab)$ is at
+most $-W/4$. For $n=2k\ge4$, \eqref{eq:even} bounds the difference
+coefficient by $6k(k-1)MW/[2k(2k-1)]\le3MW/2$. For $n=2k+1\ge3$ the
+symmetric value has no odd terms, and \eqref{eq:odd} gives the upper bound
+$6k^2MW/[2k(2k+1)]\le3MW/2$. At each of $n=3$ and $n=4$ the
+corresponding bound is $MW$. Summing and retaining both improvements gives
+\begin{equation}\label{eq:gap}
+ (\log 2)I(U;V)-F(\delta ab)
+ \le -\frac{\delta^2 W}{4}\left(1-\frac{6M\delta}{1-\delta}+2M\delta\right)
+       -\frac{MW\delta^4}{2}.
+\end{equation}
+The parenthesis has sign equal to that of
+$1-(1+4M)\delta-2M\delta^2$, whose positive root is $\delta_*\in(0,1)$.
+At $\delta=(1+6M)^{-1}$ the parenthesis is $2M\delta>0$, so the new
+interval is strictly larger. For $0<\delta\le\delta_*$, the last term of
+\eqref{eq:gap} forces $W=0$ at equality, hence $D=E=0$,
+and \eqref{eq:deficit} forces $S^2=x$, $T^2=y$ almost surely. Centering
+gives equal mass to the two signs. The optimizing posterior bias laws
+are therefore unique in this range; the output labels need not be.
+
+If $C_u=0$, \eqref{eq:rates} and $\phi(q)>0$ for $q>0$ give $S=0$
+almost surely, hence $I(U;V)=0$ at every crossover. The case $C_v=0$ is
+symmetric. If $C_u=1$, data processing gives $I(U;V)\le I(X;V)$, attained
+with $U=X$. The posterior bias of $X$ given $V$ is $\delta T$, so
+$(\log 2)I(X;V)=\mathbb EF(\delta|T|)$. The function
+$G(z)=F(\delta F^{-1}(z))$ on $[0,\log 2]$, with $F$ inverted on $[0,1]$,
+is increasing in the non-strict sense and concave. For $0<\delta<1$,
+$G'(F(t))=\delta\operatorname{arctanh}(\delta t)/\operatorname{arctanh}(t)$
+for $0<t<1$. Both numerator and denominator vanish at zero; their ratio
+is a weighted mean on $[0,t]$ of the decreasing ratio of their derivatives
+$\delta^2(1-s^2)/(1-\delta^2s^2)$, with weight $1/(1-s^2)$ at $s$.
+The mean decreases with $t$; continuity gives concavity on the closed
+interval. At $\delta=0,1$ the function is constant and the identity,
+respectively. Jensen and \eqref{eq:rates} now give
+$\mathbb EG(F(|T|))\le G(F(b))=F(\delta b)$. Exchange sides for $C_v=1$.
+This endpoint argument is the binary entropy inequality of Wyner and
+Ziv~\cite{wz} in bias coordinates.
+
+\begin{corollary}[Dikshtein, Ordentlich and Shamai, Remark~6]\label{cor:sym}
+For all budgets in $[0,1]$ and all $p\in[0,1/2]$, if either posterior
+bias law is invariant under sign change, then
+$I(U;V)\le F(\delta ab)/\log 2$, with equality attainable in this class.
+\end{corollary}
+\begin{proof}
+Symmetry of either law makes the product $ST$ symmetric under the product
+measure in \eqref{eq:obj}; its symmetrized integrand is $F(\delta|S||T|)$.
+For fixed $T$, apply the concavity just proved with $\delta|T|$ in
+place of $\delta$. Jensen and \eqref{eq:rates} bound the conditional
+average over $S$ by $F(\delta a|T|)$. Apply the same inequality with
+factor $\delta a$ to average over $T$. The symmetric channels attain
+the resulting value. For a binary-input memoryless symmetric channel,
+the output involution pairs opposite posterior biases at equal marginal
+mass, so the corollary includes the channel formulation of Remark~6.
+\end{proof}
+
+In particular, the quadratic asymptotic of \cite[Theorem~1]{dos} is
+the first term of the convergent series for $F(\delta ab)/\log 2$;
+the fourth-order term is $(\delta ab)^4/(12\log 2)$.
+
+\paragraph{Pointwise and averaged optimality.}
+Chapman~\cite{chapman} exhibited an asymmetric improvement at $p=0$.
+The strict Z/S comparison of Pichler, Piantanida and Matz~\cite[Proposition~5.3]{ppm}
+persists for sufficiently small positive $p$: keep the same channels,
+whose rates depend only on the uniform source marginals, and apply continuity
+to their mutual information and the BSC value. Thus the pointwise question
+of \cite{chapman} has a negative answer in general, while Theorem~\ref{thm:main}
+gives a positive answer near independence for each fixed rate pair.
+Pichler's affirmative answer to the averaged question~\cite{averaged,pichler}
+concerns equality after convexification, a different claim.
+
+\paragraph{Formal coverage.}
+The Lean declaration \texttt{DoubleSidedBottleneckBSC.result} in the
+\href{https://github.com/the-omega-institute/trureturing/blob/0b8e5c633c617d660d0e7b09e12780539b717ab0/D5/S3/Entropy/DoubleSidedBottleneckBSC.lean#L928}{binary bottleneck file}
+proves that the entropy-inverse symmetric channels are feasible and attain
+the supremum on an interval ending at $p=1/2$, for all budgets in $[0,1]$.
+The declaration \texttt{posterior\_local\_optimality} in the
+\href{https://github.com/the-omega-institute/trureturing/blob/0b8e5c633c617d660d0e7b09e12780539b717ab0/D5/S3/Entropy/DoubleSidedBottleneckMoments.lean#L675}{posterior moment file}
+gives the interior comparison for $0\le\delta\le(1+6M)^{-1}$.
+The entropy formula on the larger closed interval, the equality
+characterization, and Corollary~\ref{cor:sym} are given by the written
+proof. At boundary budgets the written proof includes $p=0$.
+The positive-crossover counterexample follows by continuity from the cited
+zero-crossover comparison.
+
+\begin{thebibliography}{9}
+\bibitem{dos} M. Dikshtein, O. Ordentlich and S. Shamai (Shitz),
+\emph{The Double-Sided Information Bottleneck Function}, Entropy
+\textbf{24}(9), 1321 (2022). \url{https://doi.org/10.3390/e24091321}.
+\bibitem{pichler} G. Pichler, \emph{Three Conjectures on Binary Channels for
+the Doubly Symmetric Binary Source}, arXiv:2609.27991v1 (2026).
+\url{https://arxiv.org/abs/2609.27991v1}.
+\bibitem{chapman} C. Chapman, answer to G. Pichler,
+\emph{Do binary symmetric channels maximize mutual information?},
+MathOverflow (May 17, 2017; edited August 8, 2017).
+\url{https://mathoverflow.net/a/269996}.
+\bibitem{ppm} G. Pichler, P. Piantanida and G. Matz,
+\emph{Distributed information-theoretic clustering}, Information and Inference
+\textbf{11}(1), 137--166 (2022). \url{https://doi.org/10.1093/imaiai/iaab007}.
+\bibitem{averaged} G. Pichler, answer to \emph{Do averaged binary symmetric
+channels maximize mutual information?}, MathOverflow (August 26, 2026).
+\url{https://mathoverflow.net/a/514681}.
+\bibitem{wz} A. D. Wyner and J. Ziv,
+\emph{A theorem on the entropy of certain binary sequences and applications---I},
+IEEE Transactions on Information Theory \textbf{19}(6), 769--772 (1973).
+\url{https://doi.org/10.1109/TIT.1973.1055107}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
