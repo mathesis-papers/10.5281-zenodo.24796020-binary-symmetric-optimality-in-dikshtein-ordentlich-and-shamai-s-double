@@ -5,13 +5,15 @@
 We prove Conjecture 3 in Section 3.1 (p. 11) of Dikshtein, Ordentlich and Shamai, extending their symmetric-channel comparison in Remark 6 beyond symmetric experiments: for each fixed pair of budgets, binary symmetric test channels attain the double-sided information bottleneck in an explicit interval ending at independence, uniformly over finite outputs. A quantitative Jensen inequality for squared posterior biases bounds the higher-order terms by the loss in the quadratic term. We also identify the optimizing posterior laws at positive correlation on that interval and give a direct proof of the comparison in Remark 6 at every crossover.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.24796021](https://doi.org/10.5281/zenodo.24796021)
+- Concept DOI: [https://doi.org/10.5281/zenodo.24796020](https://doi.org/10.5281/zenodo.24796020)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [op-dos2022c3](https://mathesis-omega-research.apps.chrono-ai.fun/papers/op-dos2022c3?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Binary symmetric optimality in Dikshtein, Ordentlich and Shamai's double-sided bottleneck. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/op-dos2022c3?version=2
+Haobo Ma, Wenlin Zhang (2026). Binary symmetric optimality in Dikshtein, Ordentlich and Shamai's double-sided bottleneck. Mathesis, version 2. https://doi.org/10.5281/zenodo.24796021
 
 ## Statement progress
 
